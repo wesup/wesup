@@ -1,91 +1,121 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="900" height="250" viewBox="0 0 900 250" role="img" aria-label="Gleb Volobuev — Applied AI and Agentic Systems Engineer">
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="262" viewBox="0 0 900 262" role="img" aria-label="wesup terminal — Gleb Volobuev">
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#0d1117"/>
-      <stop offset="60%" stop-color="#111827"/>
-      <stop offset="100%" stop-color="#0f172a"/>
+      <stop offset="0%" stop-color="#0b0f17"/>
+      <stop offset="65%" stop-color="#0f1623"/>
+      <stop offset="100%" stop-color="#11192b"/>
     </linearGradient>
-    <radialGradient id="glow1" cx="85%" cy="18%" r="48%">
-      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.22"/>
-      <stop offset="55%" stop-color="#6366f1" stop-opacity="0.09"/>
-      <stop offset="100%" stop-color="#0d1117" stop-opacity="0"/>
+    <radialGradient id="glow" cx="84%" cy="54%" r="44%">
+      <stop offset="0%" stop-color="#22d3ee" stop-opacity="0.16"/>
+      <stop offset="50%" stop-color="#818cf8" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#0b0f17" stop-opacity="0"/>
     </radialGradient>
-    <radialGradient id="glow2" cx="15%" cy="90%" r="42%">
-      <stop offset="0%" stop-color="#22d3ee" stop-opacity="0.10"/>
-      <stop offset="100%" stop-color="#0d1117" stop-opacity="0"/>
-    </radialGradient>
-    <linearGradient id="accentLine" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="#38bdf8"/>
+    <linearGradient id="topAccent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#22d3ee"/>
       <stop offset="50%" stop-color="#818cf8"/>
       <stop offset="100%" stop-color="#34d399"/>
     </linearGradient>
-    <pattern id="grid" width="30" height="30" patternUnits="userSpaceOnUse">
-      <path d="M 30 0 L 0 0 0 30" fill="none" stroke="#94a3b8" stroke-opacity="0.06" stroke-width="1"/>
+    <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="1.5" cy="1.5" r="1" fill="#64748b" fill-opacity="0.16"/>
     </pattern>
-    <clipPath id="cardClip">
-      <rect x="0.5" y="0.5" width="899" height="249" rx="14"/>
+    <clipPath id="clip">
+      <rect x="0.5" y="0.5" width="899" height="261" rx="14"/>
     </clipPath>
+    <style>
+      .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace; }
+      .sans { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; }
+      .cursor { animation: blink 1.1s steps(1, end) infinite; }
+      .dot-live { animation: pulse 2.4s ease-in-out infinite; }
+      .signal-a { stroke-dasharray: 8 68; animation: flow 3.6s linear infinite; }
+      .signal-b { stroke-dasharray: 7 74; animation: flow 4.4s linear infinite reverse; }
+      .signal-c { stroke-dasharray: 6 60; animation: flow 3.1s linear infinite; }
+      @keyframes blink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
+      @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+      @keyframes flow { from { stroke-dashoffset: 80; } to { stroke-dashoffset: 0; } }
+    </style>
   </defs>
 
-  <g clip-path="url(#cardClip)">
-    <rect width="900" height="250" fill="url(#bg)"/>
-    <rect width="900" height="250" fill="url(#grid)"/>
-    <rect width="900" height="250" fill="url(#glow1)"/>
-    <rect width="900" height="250" fill="url(#glow2)"/>
-    <rect x="0" y="0" width="900" height="3" fill="url(#accentLine)"/>
+  <g clip-path="url(#clip)">
+    <rect width="900" height="262" fill="url(#bg)"/>
+    <rect width="900" height="262" fill="url(#dots)"/>
+    <rect width="900" height="262" fill="url(#glow)"/>
+    <rect x="0" y="0" width="900" height="2.5" fill="url(#topAccent)"/>
 
-    <!-- Subtle right-side architecture node motif -->
-    <g stroke="#38bdf8" stroke-opacity="0.22" fill="none" stroke-width="1.2">
-      <line x1="710" y1="54" x2="778" y2="38"/>
-      <line x1="778" y1="38" x2="844" y2="66"/>
-      <line x1="710" y1="54" x2="762" y2="96"/>
-      <line x1="762" y1="96" x2="844" y2="66"/>
-      <line x1="762" y1="96" x2="824" y2="122"/>
-      <line x1="844" y1="66" x2="824" y2="122"/>
+    <!-- Window chrome bar -->
+    <rect x="0" y="2.5" width="900" height="36" fill="#131a26" fill-opacity="0.92"/>
+    <line x1="0" y1="38.5" x2="900" y2="38.5" stroke="#263143" stroke-width="1"/>
+    <circle cx="24" cy="20.5" r="5.5" fill="#f87171" fill-opacity="0.85"/>
+    <circle cx="42" cy="20.5" r="5.5" fill="#fbbf24" fill-opacity="0.85"/>
+    <circle cx="60" cy="20.5" r="5.5" fill="#34d399" fill-opacity="0.85"/>
+
+    <text x="82" y="24.5" fill="#94a3b8" class="mono" font-size="12">wesup@lab: ~ — zsh</text>
+
+    <!-- Live status pill in titlebar -->
+    <rect x="786" y="10.5" width="94" height="20" rx="10" fill="#0f2922" stroke="#1e5c4a" stroke-width="1"/>
+    <circle cx="800" cy="20.5" r="3.5" fill="#34d399" class="dot-live"/>
+    <text x="811" y="24" fill="#6ee7b7" class="mono" font-size="10.5" font-weight="600">shipping</text>
+
+    <!-- Animated signal topology on the right -->
+    <g transform="translate(650, 56)">
+      <!-- Base edges -->
+      <g stroke="#334155" stroke-width="1.2" fill="none">
+        <path d="M 32 42 L 106 18 L 194 46 L 166 132 L 74 148 L 32 42 Z"/>
+        <path d="M 106 18 L 116 86 L 194 46"/>
+        <path d="M 32 42 L 116 86 L 74 148"/>
+        <path d="M 116 86 L 166 132"/>
+      </g>
+      <!-- Animated pulses along edges -->
+      <path d="M 32 42 L 106 18 L 194 46" fill="none" stroke="#22d3ee" stroke-width="2" stroke-linecap="round" class="signal-a"/>
+      <path d="M 32 42 L 116 86 L 166 132" fill="none" stroke="#818cf8" stroke-width="2" stroke-linecap="round" class="signal-b"/>
+      <path d="M 74 148 L 116 86 L 194 46" fill="none" stroke="#34d399" stroke-width="1.8" stroke-linecap="round" class="signal-c"/>
+
+      <!-- Nodes -->
+      <circle cx="32" cy="42" r="4.5" fill="#0f172a" stroke="#22d3ee" stroke-width="2"/>
+      <circle cx="106" cy="18" r="4" fill="#0f172a" stroke="#818cf8" stroke-width="2"/>
+      <circle cx="194" cy="46" r="5" fill="#0f172a" stroke="#34d399" stroke-width="2"/>
+      <circle cx="116" cy="86" r="6" fill="#1e293b" stroke="#22d3ee" stroke-width="2"/>
+      <circle cx="116" cy="86" r="2.2" fill="#22d3ee" class="dot-live"/>
+      <circle cx="74" cy="148" r="4" fill="#0f172a" stroke="#818cf8" stroke-width="2"/>
+      <circle cx="166" cy="132" r="4.5" fill="#0f172a" stroke="#34d399" stroke-width="2"/>
+
+      <!-- Subtle micro-labels -->
+      <text x="14" y="31" fill="#64748b" class="mono" font-size="9.5">llm</text>
+      <text x="115" y="14" fill="#64748b" class="mono" font-size="9.5">eval</text>
+      <text x="196" y="34" fill="#64748b" class="mono" font-size="9.5">prod</text>
+      <text x="58" y="166" fill="#64748b" class="mono" font-size="9.5">gpu</text>
+      <text x="174" y="144" fill="#64748b" class="mono" font-size="9.5">mcp</text>
     </g>
-    <g>
-      <circle cx="710" cy="54" r="4" fill="#38bdf8" fill-opacity="0.85"/>
-      <circle cx="778" cy="38" r="3.5" fill="#818cf8" fill-opacity="0.85"/>
-      <circle cx="844" cy="66" r="4.5" fill="#34d399" fill-opacity="0.85"/>
-      <circle cx="762" cy="96" r="3.5" fill="#38bdf8" fill-opacity="0.65"/>
-      <circle cx="824" cy="122" r="3" fill="#818cf8" fill-opacity="0.65"/>
-    </g>
 
-    <!-- Role pill -->
-    <rect x="34" y="26" width="336" height="24" rx="12" fill="#161b22" stroke="#30363d" stroke-width="1"/>
-    <circle cx="50" cy="38" r="4" fill="#34d399"/>
-    <text x="63" y="42" fill="#93c5fd" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="600" letter-spacing="0.6">APPLIED AI &amp; AGENTIC SYSTEMS ENGINEER</text>
+    <!-- Terminal content -->
+    <g transform="translate(28, 72)">
+      <!-- Line 1: whoami -->
+      <text x="0" y="0" class="mono" font-size="13">
+        <tspan fill="#34d399" font-weight="700">➜</tspan>
+        <tspan fill="#38bdf8" font-weight="600"> ~ </tspan>
+        <tspan fill="#94a3b8">whoami</tspan>
+      </text>
+      <text x="0" y="30" class="sans" font-size="27" font-weight="700" fill="#f8fafc" letter-spacing="-0.4">Gleb Volobuev</text>
+      <text x="194" y="30" class="mono" font-size="15" fill="#64748b">@wesup</text>
 
-    <!-- Name & handle -->
-    <text x="34" y="92" fill="#f8fafc" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="34" font-weight="700" letter-spacing="-0.6">Gleb Volobuev</text>
-    <text x="278" y="92" fill="#64748b" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="18" font-weight="500">@wesup</text>
+      <!-- Line 2: cat vibe -->
+      <text x="0" y="64" class="mono" font-size="13">
+        <tspan fill="#34d399" font-weight="700">➜</tspan>
+        <tspan fill="#38bdf8" font-weight="600"> ~ </tspan>
+        <tspan fill="#94a3b8">cat ./about.txt</tspan>
+      </text>
+      <text x="0" y="88" class="mono" font-size="13.5" fill="#e2e8f0">Applied AI &amp; Agentic Systems Engineer.</text>
+      <text x="0" y="109" class="mono" font-size="13.5" fill="#cbd5e1">Making LLMs do real work without regex duct tape or fake "done".</text>
 
-    <!-- Tagline -->
-    <text x="34" y="122" fill="#cbd5e1" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15.5" font-weight="400">Production LLM agents · Self-hosted GPU inference (vLLM) · Evals, guardrails &amp; MCP tooling</text>
-
-    <!-- KPI Cards -->
-    <g transform="translate(34, 152)">
-      <!-- Card 1 -->
-      <rect x="0" y="0" width="196" height="68" rx="10" fill="#161b22" fill-opacity="0.88" stroke="#30363d" stroke-width="1"/>
-      <text x="16" y="31" fill="#38bdf8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="22" font-weight="700">17+</text>
-      <text x="16" y="52" fill="#94a3b8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12">Production AI systems</text>
-
-      <!-- Card 2 -->
-      <rect x="212" y="0" width="196" height="68" rx="10" fill="#161b22" fill-opacity="0.88" stroke="#30363d" stroke-width="1"/>
-      <text x="228" y="31" fill="#818cf8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="22" font-weight="700">480K+</text>
-      <text x="228" y="52" fill="#94a3b8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12">LLM call evaluations</text>
-
-      <!-- Card 3 -->
-      <rect x="424" y="0" width="196" height="68" rx="10" fill="#161b22" fill-opacity="0.88" stroke="#30363d" stroke-width="1"/>
-      <text x="440" y="31" fill="#34d399" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="22" font-weight="700">75K/mo</text>
-      <text x="440" y="52" fill="#94a3b8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12">Live agent conversations</text>
-
-      <!-- Card 4 -->
-      <rect x="636" y="0" width="196" height="68" rx="10" fill="#161b22" fill-opacity="0.88" stroke="#30363d" stroke-width="1"/>
-      <text x="652" y="31" fill="#f59e0b" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="22" font-weight="700">3,300+</text>
-      <text x="652" y="52" fill="#94a3b8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12">Automated agent tests</text>
+      <!-- Line 3: stack prompt -->
+      <text x="0" y="143" class="mono" font-size="13">
+        <tspan fill="#34d399" font-weight="700">➜</tspan>
+        <tspan fill="#38bdf8" font-weight="600"> ~ </tspan>
+        <tspan fill="#94a3b8">echo $FOCUS</tspan>
+      </text>
+      <text x="0" y="166" class="mono" font-size="13" fill="#7dd3fc">agents · self-hosted GPUs · speech &amp; vision · evals · python</text>
+      <rect x="474" y="154" width="8" height="15" rx="1.5" fill="#34d399" class="cursor"/>
     </g>
   </g>
 
-  <rect x="0.5" y="0.5" width="899" height="249" rx="14" fill="none" stroke="#30363d" stroke-width="1"/>
+  <rect x="0.5" y="0.5" width="899" height="261" rx="14" fill="none" stroke="#263143" stroke-width="1"/>
 </svg>
