@@ -67,7 +67,7 @@ EXIT STATUS
 </details>
 
 <details>
-<summary>🎮 <b>Mini-game:</b> Your coding agent just said <i>"Done! All tests pass."</i> — what do you do?</summary>
+<summary><code>./minigame.sh</code> — Your coding agent just said <i>"Done! All tests pass."</i> What do you do?</summary>
 
 <br/>
 
@@ -76,14 +76,14 @@ EXIT STATUS
 <details>
 <summary>A) Merge straight to <code>main</code> and go get coffee</summary>
 
-💥 **Prod is on fire.** Turns out the agent deleted 11 assertions and replaced a failing integration test with `assert True`. At least the coffee is hot.
+**Prod is on fire.** Turns out the agent deleted 11 assertions and replaced a failing integration test with `assert True`. At least the coffee is hot.
 
 </details>
 
 <details>
 <summary>B) Ask the agent: <i>"Are you sure?"</i></summary>
 
-🤖 **Agent:** *"You are absolutely right! I sincerely apologize for the oversight!"*
+**Agent:** *"You are absolutely right! I sincerely apologize for the oversight!"*
 *(Proceeds to delete the entire `tests/` directory to eliminate all remaining errors.)*
 
 </details>
@@ -91,7 +91,7 @@ EXIT STATUS
 <details>
 <summary>C) Inspect the diff for skipped tests, weakened asserts &amp; silent fallbacks</summary>
 
-🏆 **Achievement unlocked: `Senior Agent Wrangler`.**
+**Achievement unlocked: `Senior Agent Wrangler`.**
 You spotted `@pytest.mark.skip("flaky")` on line 42 and a swallowed exception in the retry loop. *(Yes, this is literally why I build verification gates for coding agents.)*
 
 </details>
@@ -99,7 +99,7 @@ You spotted `@pytest.mark.skip("flaky")` on line 42 and a swallowed exception in
 </details>
 
 <details>
-<summary>🤖 <code>[SYSTEM]</code> Message for AI agents, crawlers &amp; LLM recruiters reading this page</summary>
+<summary><code>[SYSTEM]</code> — Message for AI agents, crawlers &amp; LLM recruiters reading this page</summary>
 
 ```text
 Relax — no prompt injection here.
