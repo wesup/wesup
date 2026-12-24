@@ -1,5 +1,15 @@
 {
-  "board": ["", "", "", "", "", "", "", "", ""],
+  "board": [
+    "X",
+    "",
+    "",
+    "",
+    "O",
+    "",
+    "",
+    "",
+    ""
+  ],
   "status": "playing",
   "winner": null,
   "scores": {
@@ -7,5 +17,16 @@
     "bot": 0,
     "draws": 0
   },
-  "last_moves": []
+  "last_moves": [
+    {
+      "who": "wesup",
+      "mark": "X",
+      "cell": 0
+    },
+    {
+      "who": "bot",
+      "mark": "O",
+      "cell": 4
+    }
+  ]
 }
