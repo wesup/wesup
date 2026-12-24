@@ -3,7 +3,7 @@
   │  PCB REV 1.0 // UNIT WESUP-01                              │
   │  You opened the raw README. Respect.                       │
   │                                                            │
-  │  [OLED: PULSE]──[ENC-A: @wesup]──[ENC-B: PULSE]         │
+  │  [OLED: RADAR]──[ENC-A: @wesup]──[ENC-B: RADAR]         │
   │       │                                                    │
   │  [GITHUB ACTIONS]──[PYTHON STDLIB]──[ZERO EXTERNAL APIs]   │
   └────────────────────────────────────────────────────────────┘
