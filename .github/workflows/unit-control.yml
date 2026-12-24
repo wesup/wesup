@@ -1,0 +1,58 @@
+name: WESUP-01 Control Deck
+
+on:
+  issues:
+    types: [opened]
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: unit-control-deck
+  cancel-in-progress: false
+
+jobs:
+  control:
+    if: startsWith(github.event.issue.title, 'unit|')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Process control command
+        id: ctrl
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_ACTOR_OVERRIDE: wesup
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          ISSUE_TITLE: ${{ github.event.issue.title }}
+          ISSUE_AUTHOR: ${{ github.event.issue.user.login }}
+        run: |
+          set +e
+          python3 scripts/build_instrument.py --handle-issue --reply-file /tmp/unit-reply.txt
+          rc=$?
+          echo "rc=$rc" >> "$GITHUB_OUTPUT"
+
+      - name: Commit updated OLED & state
+        if: steps.ctrl.outputs.rc == '0'
+        run: |
+          if ! git diff --quiet README.md assets/ unit/state.json; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add README.md assets/ unit/state.json
+            git commit -m "unit: update WESUP-01 OLED state"
+            git push
+          fi
+
+      - name: Reply and close control issue
+        if: steps.ctrl.outputs.rc == '0'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+        run: |
+          gh issue comment "$ISSUE_NUMBER" --body-file /tmp/unit-reply.txt
+          gh issue close "$ISSUE_NUMBER" --reason completed

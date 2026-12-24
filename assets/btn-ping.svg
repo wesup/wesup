@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="176" height="38" viewBox="0 0 176 38" role="img" aria-label="PING UNIT">
+  <rect x="1" y="1" width="174" height="36" rx="8" fill="#15171c" stroke="#30363d" stroke-width="1.4"/>
+  <circle cx="16" cy="19" r="3.6" fill="#475569"/>
+  <text x="29" y="22.5" fill="#cbd5e1" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="700" letter-spacing="0.8">PING UNIT</text>
+  <text x="163" y="22" text-anchor="end" fill="#64748b" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5">#01</text>
+</svg>

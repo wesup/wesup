@@ -1,4 +1,4 @@
-name: Daily Profile Sync
+name: Daily Unit Sync
 
 on:
   schedule:
@@ -9,11 +9,11 @@ permissions:
   contents: write
 
 concurrency:
-  group: daily-profile-sync
+  group: daily-unit-sync
   cancel-in-progress: false
 
 jobs:
-  activity:
+  sync:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -22,18 +22,19 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Sync public GitHub activity
+      - name: Rebuild WESUP-01 instrument & cartridges
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GITHUB_ACTOR_OVERRIDE: wesup
-        run: python3 scripts/update_activity.py
+          GITHUB_REPOSITORY: ${{ github.repository }}
+        run: python3 scripts/build_instrument.py
 
-      - name: Commit README if changed
+      - name: Commit updated instrument if changed
         run: |
-          if ! git diff --quiet README.md; then
+          if ! git diff --quiet README.md assets/; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add README.md
-            git commit -m "chore: sync public GitHub activity"
+            git add README.md assets/
+            git commit -m "chore: sync WESUP-01 telemetry and cartridges"
             git push
           fi
