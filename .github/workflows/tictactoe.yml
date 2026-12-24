@@ -1,0 +1,56 @@
+name: Tic-Tac-Toe
+
+on:
+  issues:
+    types: [opened]
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: tictactoe-game
+  cancel-in-progress: false
+
+jobs:
+  play:
+    if: startsWith(github.event.issue.title, 'ttt|')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Process move
+        id: move
+        env:
+          ISSUE_TITLE: ${{ github.event.issue.title }}
+          ISSUE_AUTHOR: ${{ github.event.issue.user.login }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+        run: |
+          set +e
+          python3 scripts/tictactoe.py --reply-file /tmp/ttt-reply.txt
+          rc=$?
+          echo "rc=$rc" >> "$GITHUB_OUTPUT"
+
+      - name: Commit updated board
+        if: steps.move.outputs.rc == '0'
+        run: |
+          if ! git diff --quiet README.md game/state.json; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add README.md game/state.json
+            git commit -m "game: update tic-tac-toe board"
+            git push
+          fi
+
+      - name: Reply and close game issue
+        if: steps.move.outputs.rc == '0'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+        run: |
+          gh issue comment "$ISSUE_NUMBER" --body-file /tmp/ttt-reply.txt
+          gh issue close "$ISSUE_NUMBER" --reason completed
