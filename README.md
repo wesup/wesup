@@ -29,4 +29,5 @@
 
 <p>
 <a href="https://github.com/wesup/harnessproof"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/slot-01-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/slot-01-light.svg"><img src="./assets/slot-01-light.svg" width="49%" alt="harnessproof"></picture></a>
+<a href="https://github.com/pulls?q=is%3Apr+author%3Awesup+is%3Apublic"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/slot-02-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/slot-02-light.svg"><img src="./assets/slot-02-light.svg" width="49%" alt="Apartman36/win-ssh-gui"></picture></a>
 </p>

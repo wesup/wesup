@@ -147,7 +147,7 @@
 
 
     <line x1="568" y1="191" x2="928" y2="191" stroke="#18202c" stroke-width="1"/>
-    <text x="572" y="210" fill="#94a3b8" class="mono" font-size="10">REPOS <tspan fill="#f8fafc" font-weight="700">03</tspan> · PR <tspan fill="#f8fafc" font-weight="700">00</tspan> · PINGS <tspan fill="#ff5500" font-weight="700">03</tspan></text>
+    <text x="572" y="210" fill="#94a3b8" class="mono" font-size="10">REPOS <tspan fill="#f8fafc" font-weight="700">03</tspan> · PR <tspan fill="#f8fafc" font-weight="700">03</tspan> · PINGS <tspan fill="#ff5500" font-weight="700">03</tspan></text>
     <text x="924" y="210" text-anchor="end" fill="#2dd4bf" class="mono" font-size="10" font-weight="600">OP: @Apartman36</text>
 
     <!-- Encoder Knob 1 (@wesup) -->
