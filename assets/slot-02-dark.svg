@@ -10,11 +10,11 @@
     <text x="452" y="20" text-anchor="end" fill="#8b949e" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" font-weight="600">PYTHON</text>
 
     <text x="16" y="61" fill="#f4f1ea" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="19" font-weight="700" letter-spacing="-0.3">verkt</text>
-    <text x="16" y="84" fill="#b4bcc8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.8">Clean-slate, evidence-first sovereign AI agent harness</text>
-    <text x="16" y="102" fill="#b4bcc8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.8">(&lt;=4500 LOC, bwrap, CaMeL-lite PEP, bitemporal SQLite/FTS…</text>
+    <text x="16" y="84" fill="#b4bcc8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.8">Sovereign AI agent harness v1.0.0 — OS-sandboxed, MIT.</text>
+    <text x="16" y="102" fill="#b4bcc8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.8">4.5K Core LOC · 721 tok · 50ms · 0% bypass · 452 tests</text>
 
     <line x1="16" y1="114" x2="452" y2="114" stroke="#30363d" stroke-opacity="0.3" stroke-width="1"/>
-    <text x="16" y="131" fill="#8b949e" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10">UPDATED 2026-12-31</text>
+    <text x="16" y="131" fill="#8b949e" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10">UPDATED 2027-01-01</text>
     <text x="452" y="131" text-anchor="end" fill="#ff5500" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" font-weight="700">OPEN ↗</text>
   </g>
   <rect x="1" y="1" width="466" height="140" rx="11" fill="none" stroke="#30363d" stroke-width="1.3"/>
